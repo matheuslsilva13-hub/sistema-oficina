@@ -1,7 +1,6 @@
 const express = require('express');
 const mysql = require('mysql2/promise');
 const session = require('express-session');
-const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 
 const conn = mysql.createPool({
@@ -27,6 +26,14 @@ APP.use(session({
 
 const ALGORITHM = 'aes-256-cbc';
 const CHAVE = crypto.scryptSync('chave_secreta_oficina_2026', 'salt', 32);
+
+function gerarSenhaCurta(senha) {
+  return crypto
+    .createHmac('sha256', 'chave_secreta_oficina_2026')
+    .update(senha)
+    .digest('hex')
+    .slice(0, 10);
+}
 
 function criptografarCPF(cpf) {
   const iv = crypto.randomBytes(16);
@@ -60,14 +67,27 @@ APP.get('/login', (req, res) => {
 });
 
 APP.post('/login', async (req, res) => {
-  const { email, senha } = req.body;
+  const email = (req.body.email || '').trim();
+  const senha = req.body.senha || '';
 
   const [rows] = await conn.query(
     'SELECT * FROM usuarios WHERE email = ?',
     [email]
   );
 
-  if (rows.length === 0 || !bcrypt.compareSync(senha, rows[0].senha)) {
+  if (rows.length === 0) {
+    return res.render('login.ejs', {
+      erro: 'E-mail ou senha inválidos.',
+      sucesso: null
+    });
+  }
+
+  const usuarioBanco = rows[0];
+  const senhaCurta = gerarSenhaCurta(senha);
+  const senhaValida =
+    usuarioBanco.senha === senhaCurta || usuarioBanco.senha === senha;
+
+  if (!senhaValida) {
     return res.render('login.ejs', {
       erro: 'E-mail ou senha inválidos.',
       sucesso: null
@@ -75,20 +95,22 @@ APP.post('/login', async (req, res) => {
   }
 
   req.session.usuario = {
-    id: rows[0].id_usuario,
-    nome: rows[0].nome
+    id: usuarioBanco.id || 1,
+    nome: usuarioBanco.nome
   };
   res.redirect('/');
 });
 
 APP.post('/cadastrar', async (req, res) => {
-  const { nome, email, senha } = req.body;
+  const nome = (req.body.nome || '').trim();
+  const email = (req.body.email || '').trim();
+  const senha = req.body.senha || '';
 
   try {
-    const senhaHash = bcrypt.hashSync(senha, 10);
+    const senhaSalva = gerarSenhaCurta(senha);
     await conn.query(
       'INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)',
-      [nome, email, senhaHash]
+      [nome, email, senhaSalva]
     );
     res.render('login.ejs', {
       erro: null,
