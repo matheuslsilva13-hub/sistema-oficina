@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style.css">
-    <title>Login - Oficina Mecânica</title>
+    <title>Acesso - Oficina Mecânica</title>
 </head>
 <body>
     <div class="login-box">
@@ -29,7 +29,7 @@
             <button type="submit">Entrar</button>
 
             <p class="alternar">
-                Não tem conta? <a href="#" onclick="mostrarCadastro()">Cadastrar</a>
+                Não tem conta? <a href="#" onclick="mostrarCadastro(event)">Cadastrar</a>
             </p>
         </form>
 
@@ -47,19 +47,21 @@
             <button type="submit">Cadastrar</button>
 
             <p class="alternar">
-                Já tem conta? <a href="#" onclick="mostrarLogin()">Voltar ao Login</a>
+                Já tem conta? <a href="#" onclick="mostrarLogin(event)">Voltar ao Login</a>
             </p>
         </form>
     </div>
 
     <script>
-        function mostrarCadastro() {
+        function mostrarCadastro(event) {
+            if (event) event.preventDefault();
             document.getElementById('form-login').style.display = 'none';
             document.getElementById('form-cadastro').style.display = 'block';
             document.getElementById('titulo-form').innerText = 'Criar Conta';
         }
 
-        function mostrarLogin() {
+        function mostrarLogin(event) {
+            if (event) event.preventDefault();
             document.getElementById('form-cadastro').style.display = 'none';
             document.getElementById('form-login').style.display = 'block';
             document.getElementById('titulo-form').innerText = 'Acesso ao Sistema';

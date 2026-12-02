@@ -63,7 +63,11 @@ function verificarLogin(req, res, next) {
 }
 
 APP.get('/login', (req, res) => {
-  res.render('login.ejs', { erro: null, sucesso: null });
+  res.render('login.ejs', {
+    erro: null,
+    sucesso: null,
+    modoCadastro: true
+  });
 });
 
 APP.post('/login', async (req, res) => {
@@ -78,7 +82,8 @@ APP.post('/login', async (req, res) => {
   if (rows.length === 0) {
     return res.render('login.ejs', {
       erro: 'E-mail ou senha inválidos.',
-      sucesso: null
+      sucesso: null,
+      modoCadastro: false
     });
   }
 
@@ -90,7 +95,8 @@ APP.post('/login', async (req, res) => {
   if (!senhaValida) {
     return res.render('login.ejs', {
       erro: 'E-mail ou senha inválidos.',
-      sucesso: null
+      sucesso: null,
+      modoCadastro: false
     });
   }
 
@@ -114,13 +120,15 @@ APP.post('/cadastrar', async (req, res) => {
     );
     res.render('login.ejs', {
       erro: null,
-      sucesso: 'Usuário cadastrado com sucesso! Faça login.'
+      sucesso: 'Usuário cadastrado com sucesso! Faça login.',
+      modoCadastro: false
     });
   } catch (err) {
     console.log('ERRO NO CADASTRO:', err);
     res.render('login.ejs', {
       erro: 'E-mail já cadastrado ou erro ao salvar.',
-      sucesso: null
+      sucesso: null,
+      modoCadastro: true
     });
   }
 });
