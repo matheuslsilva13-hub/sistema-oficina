@@ -104,6 +104,22 @@ APP.get('/logout', (req, res) => {
 APP.get('/', verificarLogin, (req, res) => {
     res.render('home.ejs', { usuario: req.session.usuario });
 });
+
+APP.get('/cliente/lista',verificarLogin, async (req, res) => {
+    const busca = req.query.busca || '';
+    const cmd = busca
+        ? 'SELECT  * FROM CLIENTE WHERE NOME LIKE ? OR EMAIL LIKE ?'
+        : 'SELECT  * FROM CLIENTE';
+    const params = busca ? [`%${busca}%`, `%${busca}%`] : [];
+    const [dados] = await conn.query(cmd, params);
+    //descriptofrafar o CPF antes de enviar para a tela
+    dados.forEach(cliente => {
+        cliente.cpf = descriptografarCPF(cliente.cpf);
+    });
+    res.render('clientes/lista.ejs', 
+        {dados, busca,usuario: req.session.usuario});
+});
+
 //=======================================
 //INICIALIZAÇÃO DO SERVIDOR
 //=======================================
