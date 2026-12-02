@@ -120,6 +120,41 @@ APP.get('/cliente/lista',verificarLogin, async (req, res) => {
         {dados, busca,usuario: req.session.usuario});
 });
 
+APP.get('/cliente/criar', verificarLogin, (req, res) => {
+    res.render('clientes/criar.ejs', {usuario: req.session.usuario});
+});
+APP.post('/cliente/criar', verificarLogin, async (req, res) => {
+    const { nome,cpf, telefone, email} = req.body;
+    const cpfCriptografado = criptografarCPF(cpf);
+    const cmd = 'INSERT INTO CLIENTE (NOME, CPF, TELEFONE, EMAIL) VALUES (?, ?, ?, ?)';
+    await conn.query(cmd, [nome, cpfCriptografado, telefone, email]);
+    res.redirect('/cliente/lista');
+});
+
+APP.get('/cliente/editar/:id', verificarLogin, async (req, res) => {
+    const id = req.params.id;
+    const [rows] = await conn.query('SELECT * FROM cliente WHERE id_cliente = ?', [id]);
+
+    if (rows.length === 0) {
+        return res.redirect('/cliente/lista');
+    }
+
+    const dado = rows[0];
+    dado.cpf = descriptografarCPF(dado.cpf);
+
+    res.render('clientes/editar.ejs', { dado, usuario: req.session.usuario });
+});
+
+APP.post('/cliente/editar', verificarLogin, async (req, res) => {
+    const { id, nome, cpf, telefone, email } = req.body;
+    const cpfCriptografado = criptografarCPF(cpf);
+
+    const cmd = 'UPDATE cliente SET nome = ?, cpf = ?, telefone = ?, email = ? WHERE id_cliente = ?';
+    await conn.query(cmd, [nome, cpfCriptografado, telefone, email, id]);
+
+    res.redirect('/cliente/lista');
+});
+
 //=======================================
 //INICIALIZAÇÃO DO SERVIDOR
 //=======================================
