@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %> · AutoGest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="marca">
+      <div class="marca-icone"><%- icone('wrench') %></div>
+      <div><strong>AutoGest</strong><small>Gestão de oficina</small></div>
+    </div>
+    <nav class="menu">
+      <a href="/" class="<%= pagina === 'home' ? 'ativo' : '' %>"><%- icone('home') %> Painel</a>
+      <a href="/cliente/lista" class="<%= pagina === 'clientes' ? 'ativo' : '' %>"><%- icone('users') %> Clientes</a>
+      <a href="/veiculo/lista" class="<%= pagina === 'veiculos' ? 'ativo' : '' %>"><%- icone('car') %> Veículos</a>
+      <a href="/agendamento/lista" class="<%= pagina === 'agendamentos' ? 'ativo' : '' %>"><%- icone('calendar') %> Agendamentos</a>
+    </nav>
+    <div class="side-rodape">
+      <div class="perfil">
+        <div class="avatar"><%= usuario.nome.trim().charAt(0).toUpperCase() %></div>
+        <span><%= usuario.nome %></span>
+      </div>
+      <a href="/logout" class="btn-sair"><%- icone('logout') %> Sair</a>
+    </div>
+  </aside>
+  <main class="conteudo">
+    <button class="btn btn-neutro menu-toggle" id="menu-toggle" aria-label="Abrir menu"><%- icone('menu') %> Menu</button>

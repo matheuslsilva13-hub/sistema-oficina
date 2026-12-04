@@ -1,0 +1,30 @@
+<div class="cartao form-limite">
+  <div class="cartao-corpo">
+    <form action="<%= acao %>" method="POST">
+      <% if (dado) { %><input type="hidden" name="id" value="<%= dado.id_cliente %>"><% } %>
+      <div class="grade-form">
+        <div class="campo cheio">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" required value="<%= dado ? dado.nome : '' %>" placeholder="Ex.: Maria Aparecida Souza">
+        </div>
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input type="text" id="cpf" name="cpf" data-mask="cpf" required inputmode="numeric" value="<%= dado ? dado.cpf : '' %>" placeholder="000.000.000-00">
+          <small>Armazenado de forma criptografada.</small>
+        </div>
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input type="text" id="telefone" name="telefone" data-mask="telefone" required inputmode="tel" value="<%= dado ? dado.telefone : '' %>" placeholder="(00) 00000-0000">
+        </div>
+        <div class="campo cheio">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required value="<%= dado ? dado.email : '' %>" placeholder="cliente@email.com">
+        </div>
+      </div>
+      <div class="form-acoes">
+        <a href="/cliente/lista" class="btn btn-neutro">Cancelar</a>
+        <button type="submit" class="btn btn-primario"><%- icone('check') %> Salvar cliente</button>
+      </div>
+    </form>
+  </div>
+</div>

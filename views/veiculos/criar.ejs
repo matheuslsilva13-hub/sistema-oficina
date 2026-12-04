@@ -1,0 +1,60 @@
+<%- include('../partials/head', { titulo: dado ? 'Editar veículo' : 'Novo veículo' }) %>
+<div class="topo-pagina">
+  <div>
+    <h1><%= dado ? 'Editar veículo' : 'Novo veículo' %></h1>
+    <p><%= dado ? dado.marca + ' ' + dado.modelo : 'Vincule o veículo ao proprietário.' %></p>
+  </div>
+</div>
+
+<% if (clientes.length === 0) { %>
+  <div class="cartao vazio form-limite">
+    <%- icone('users') %>
+    <h3>Cadastre um cliente primeiro</h3>
+    <p>Todo veículo precisa de um proprietário.</p>
+    <a href="/cliente/criar" class="btn btn-primario">Cadastrar cliente</a>
+  </div>
+<% } else { %>
+<div class="cartao form-limite">
+  <div class="cartao-corpo">
+    <form action="<%= dado ? '/veiculo/editar' : '/veiculo/criar' %>" method="POST">
+      <% if (dado) { %><input type="hidden" name="id" value="<%= dado.id_veiculo %>"><% } %>
+      <div class="grade-form">
+        <div class="campo cheio">
+          <label for="id_cliente">Proprietário</label>
+          <select id="id_cliente" name="id_cliente" required>
+            <option value="" disabled <%= selecionado ? '' : 'selected' %>>Selecione um cliente</option>
+            <% clientes.forEach(function (c) { %>
+              <option value="<%= c.id_cliente %>" <%= String(selecionado) === String(c.id_cliente) ? 'selected' : '' %>><%= c.nome %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="placa">Placa</label>
+          <input type="text" id="placa" name="placa" data-mask="placa" required value="<%= dado ? dado.placa : '' %>" placeholder="ABC1D23">
+        </div>
+        <div class="campo">
+          <label for="ano">Ano</label>
+          <input type="number" id="ano" name="ano" min="1950" max="2100" value="<%= dado && dado.ano ? dado.ano : '' %>" placeholder="2020">
+        </div>
+        <div class="campo">
+          <label for="marca">Marca</label>
+          <input type="text" id="marca" name="marca" required value="<%= dado ? dado.marca : '' %>" placeholder="Ex.: Volkswagen">
+        </div>
+        <div class="campo">
+          <label for="modelo">Modelo</label>
+          <input type="text" id="modelo" name="modelo" required value="<%= dado ? dado.modelo : '' %>" placeholder="Ex.: Gol 1.6">
+        </div>
+        <div class="campo">
+          <label for="cor">Cor</label>
+          <input type="text" id="cor" name="cor" value="<%= dado && dado.cor ? dado.cor : '' %>" placeholder="Ex.: Prata">
+        </div>
+      </div>
+      <div class="form-acoes">
+        <a href="/veiculo/lista" class="btn btn-neutro">Cancelar</a>
+        <button type="submit" class="btn btn-primario"><%- icone('check') %> Salvar veículo</button>
+      </div>
+    </form>
+  </div>
+</div>
+<% } %>
+<%- include('../partials/foot') %>

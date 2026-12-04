@@ -1,0 +1,52 @@
+<%- include('../partials/head', { titulo: 'Novo agendamento' }) %>
+<div class="topo-pagina">
+  <div><h1>Novo agendamento</h1><p>Escolha o veículo, o serviço e o horário.</p></div>
+</div>
+
+<% if (veiculos.length === 0) { %>
+  <div class="cartao vazio form-limite">
+    <%- icone('car') %>
+    <h3>Cadastre um veículo primeiro</h3>
+    <p>O agendamento precisa estar ligado a um veículo.</p>
+    <a href="/veiculo/criar" class="btn btn-primario">Cadastrar veículo</a>
+  </div>
+<% } else { %>
+<div class="cartao form-limite">
+  <div class="cartao-corpo">
+    <form action="/agendamento/criar" method="POST">
+      <div class="grade-form">
+        <div class="campo cheio">
+          <label for="id_veiculo">Veículo</label>
+          <select id="id_veiculo" name="id_veiculo" required>
+            <option value="" disabled <%= selecionado ? '' : 'selected' %>>Selecione um veículo</option>
+            <% veiculos.forEach(function (v) { %>
+              <option value="<%= v.id_veiculo %>" <%= String(selecionado) === String(v.id_veiculo) ? 'selected' : '' %>><%= v.placa %> — <%= v.marca %> <%= v.modelo %> (<%= v.cliente %>)</option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="servico">Serviço</label>
+          <input type="text" id="servico" name="servico" required list="servicos" placeholder="Ex.: Troca de óleo e filtros">
+          <datalist id="servicos">
+            <option value="Troca de óleo e filtros"><option value="Revisão completa"><option value="Alinhamento e balanceamento">
+            <option value="Troca de pastilhas de freio"><option value="Diagnóstico eletrônico"><option value="Troca de correia dentada">
+          </datalist>
+        </div>
+        <div class="campo">
+          <label for="data_hora">Data e hora</label>
+          <input type="datetime-local" id="data_hora" name="data_hora" required>
+        </div>
+        <div class="campo cheio">
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes" name="observacoes" placeholder="Relato do cliente, peças combinadas, prazo…"></textarea>
+        </div>
+      </div>
+      <div class="form-acoes">
+        <a href="/agendamento/lista" class="btn btn-neutro">Cancelar</a>
+        <button type="submit" class="btn btn-primario"><%- icone('check') %> Salvar agendamento</button>
+      </div>
+    </form>
+  </div>
+</div>
+<% } %>
+<%- include('../partials/foot') %>

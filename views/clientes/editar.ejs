@@ -1,0 +1,6 @@
+<%- include('../partials/head', { titulo: 'Editar cliente' }) %>
+<div class="topo-pagina">
+  <div><h1>Editar cliente</h1><p><%= dado.nome %></p></div>
+</div>
+<%- include('../partials/form-cliente', { acao: '/cliente/editar', dado: dado }) %>
+<%- include('../partials/foot') %>

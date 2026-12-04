@@ -1,7 +1,7 @@
 {
-  "name": "doc",
+  "name": "autogest-oficina",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js"
@@ -9,7 +9,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Sistema web para gestão de oficina mecânica",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "ejs": "^7.0.2",

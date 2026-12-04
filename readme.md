@@ -2,6 +2,8 @@
 
 Aplicação web em **Node.js**, **Express** e **EJS** voltada ao gerenciamento operacional de uma oficina mecânica, centralizando o acesso ao sistema, o cadastro de clientes e veículos e o controle de agendamentos de serviços.
 
+> **Aviso:** Este é um projeto acadêmico em construção. Algumas telas e rotas ainda estão sendo implementadas ao longo do desenvolvimento.
+
 ## Sumário
 
 - [Sobre o Projeto](#sobre-o-projeto)
@@ -10,6 +12,7 @@ Aplicação web em **Node.js**, **Express** e **EJS** voltada ao gerenciamento o
 - [Mapa de Diretórios](#mapa-de-diretórios)
 - [Instalação e Execução Local](#instalação-e-execução-local)
 - [Boas Práticas e Manutenção](#boas-práticas-e-manutenção)
+
 
 ## Sobre o Projeto
 
@@ -21,46 +24,30 @@ O sistema foi concebido para organizar o atendimento diário da oficina em área
 
 ## Módulos e Telas
 
-| Módulo | Arquivos de View | Objetivo na Aplicação |
+| Módulo | Rotas | O que faz |
 | :--- | :--- | :--- |
-| **Autenticação e Conta** | `views/login.ejs` | Entrada no sistema e alternância para cadastro de novo usuário. |
-| **Clientes** | `views/clientes/criar.ejs`, `views/clientes/editar.ejs`, `views/clientes/lista.ejs` | Cadastro, atualização e consulta da base de clientes. |
-| **Veículos** | `views/veiculos/criar.ejs`, `views/veiculos/listar.ejs` | Registro e listagem dos veículos atendidos pela oficina. |
-| **Agendamentos** | `views/agendamentos/criar.ejs`, `views/agendamentos/lista.ejs` | Marcação e acompanhamento de serviços agendados. |
-| **Auxiliares** | `views/nome.ejs` | Template complementar dentro do diretório `views/`. |
+| **Login / Cadastro** | `/login`, `/cadastrar` | Acesso ao sistema; senhas com bcrypt (contas antigas são migradas no primeiro login). |
+| **Painel** | `/` | Cards com totais, próximos serviços e atalhos. |
+| **Clientes** | `/cliente/lista`, `/criar`, `/editar/:id` | CRUD com CPF criptografado, busca instantânea, vista em cards ou tabela. |
+| **Veículos** | `/veiculo/lista`, `/criar`, `/editar/:id` | CRUD ligado ao cliente, com placa e busca. |
+| **Agendamentos** | `/agendamento/lista`, `/criar` | Serviços por veículo; status alterado na hora (Agendado, Em andamento, Concluído, Cancelado). |
 
-## Stack e Pacotes
+Interações: busca instantânea, ordenação por coluna, filtros por status, confirmação de exclusão em modal, avisos (toast) e máscaras de CPF, telefone e placa.
 
-As dependências declaradas no `package.json` suportam a operação e o desenvolvimento do projeto:
+## Instalação e Execução Local
 
-- **`express`** — Configuração do servidor HTTP, middlewares, arquivos estáticos (`public/`) e rotas.
-- **`ejs`** — Renderização de páginas dinâmicas a partir dos arquivos em `views/`.
-- **`mysql2`** — Comunicação com o banco de dados MySQL/MariaDB.
-- **`express-session`** — Controle de sessão do usuário durante o uso do sistema.
-- **`bcryptjs`** — Hash e conferência de senhas de acesso.
-- **`nodemon`** — Reinicialização automática do servidor durante alterações no código em desenvolvimento.
+1. Instale as dependências: `npm install`
+2. Banco novo: importe `database/schema.sql`. Banco já existente: rode `database/migracao.sql`.
+3. (Opcional) Configure por variáveis de ambiente: `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `SESSION_SECRET`.
+4. Inicie: `npm start` (ou `npm run dev`) e abra http://localhost:3000
 
 ## Mapa de Diretórios
 
 ```text
-sistema/
-├── public/
-│   └── style.css               # Estilos da interface (servido em /style.css)
-├── views/
-│   ├── agendamentos/
-│   │   ├── criar.ejs
-│   │   └── lista.ejs
-│   ├── clientes/
-│   │   ├── criar.ejs
-│   │   ├── editar.ejs
-│   │   └── lista.ejs
-│   ├── veiculos/
-│   │   ├── criar.ejs
-│   │   └── listar.ejs
-│   ├── login.ejs
-│   └── nome.ejs
-├── .gitignore
-├── app.js
-├── package.json
-├── package-lock.json
-└── readme.md
+database/schema.sql      # tabelas do banco
+public/style.css         # estilos
+public/app.js            # interações do front-end
+views/partials/          # layout (menu lateral) e formulário de cliente
+views/                   # telas EJS
+app.js                   # servidor e rotas
+```

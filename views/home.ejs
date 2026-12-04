@@ -1,33 +1,70 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/style.css">
-    <title>Início - Oficina Mecânica</title>
-</head>
-<body class="pagina-interna">
-    <header class="topo">
-        <h1>Oficina Mecânica</h1>
-        <div class="usuario-info">
-            <span>Olá, <strong><%= usuario.nome %></strong></span>
-            <a href="/logout" class="btn-sair">Sair</a>
-        </div>
-    </header>
+<%- include('partials/head', { titulo: 'Painel' }) %>
+<%
+  const hora = new Date().getHours();
+  const saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
+  const meses = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+%>
+<div class="topo-pagina">
+  <div>
+    <h1><%= saudacao %>, <%= usuario.nome.split(' ')[0] %></h1>
+    <p><%= tot.hoje > 0 ? 'Você tem ' + tot.hoje + (tot.hoje === 1 ? ' serviço' : ' serviços') + ' para hoje.' : 'Nenhum serviço marcado para hoje.' %></p>
+  </div>
+  <a href="/agendamento/criar" class="btn btn-primario"><%- icone('plus') %> Novo agendamento</a>
+</div>
 
-    <main class="container">
-        <div class="cabecalho-lista">
-            <h2>Painel Principal</h2>
-        </div>
+<section class="grade-stats">
+  <a href="/cliente/lista" class="stat">
+    <div class="stat-icone i-brand"><%- icone('users') %></div>
+    <div><div class="stat-num"><%= tot.clientes %></div><div class="stat-rot">Clientes</div></div>
+  </a>
+  <a href="/veiculo/lista" class="stat">
+    <div class="stat-icone i-info"><%- icone('car') %></div>
+    <div><div class="stat-num"><%= tot.veiculos %></div><div class="stat-rot">Veículos</div></div>
+  </a>
+  <a href="/agendamento/lista" class="stat">
+    <div class="stat-icone i-amber"><%- icone('wrench') %></div>
+    <div><div class="stat-num"><%= tot.andamento %></div><div class="stat-rot">Em andamento</div></div>
+  </a>
+  <a href="/agendamento/lista" class="stat">
+    <div class="stat-icone i-ok"><%- icone('check') %></div>
+    <div><div class="stat-num"><%= tot.concluidos %></div><div class="stat-rot">Concluídos</div></div>
+  </a>
+</section>
 
-        <div class="form-card">
-            <p>Escolha um módulo para gerenciar a oficina:</p>
-            <div class="acoes" style="margin-top: 16px;">
-                <a href="/cliente/lista" class="btn-novo">Clientes</a>
-                <a href="/veiculo/lista" class="btn-voltar">Veículos</a>
-                <a href="/agendamento/lista" class="btn-voltar">Agendamentos</a>
-            </div>
+<section class="painel-duplo">
+  <div class="cartao">
+    <div class="cartao-cab">
+      <h2>Próximos serviços</h2>
+      <a href="/agendamento/lista">Ver todos</a>
+    </div>
+    <% if (proximos.length === 0) { %>
+      <div class="vazio">
+        <%- icone('calendar') %>
+        <h3>Agenda livre</h3>
+        <p>Nenhum serviço agendado ou em andamento.</p>
+        <a href="/agendamento/criar" class="btn btn-primario">Agendar serviço</a>
+      </div>
+    <% } else { %>
+      <% proximos.forEach(function (a) { const d = new Date(a.data_hora); %>
+        <div class="linha-agenda">
+          <div class="data-bloco"><b><%= String(d.getDate()).padStart(2, '0') %></b><span><%= meses[d.getMonth()] %></span></div>
+          <div class="linha-info">
+            <strong><%= a.servico %></strong>
+            <small><%= a.modelo %> · <%= a.placa %> · <%= a.cliente %> · <%= String(d.getHours()).padStart(2,'0') %>:<%= String(d.getMinutes()).padStart(2,'0') %></small>
+          </div>
+          <span class="status st-<%= a.status %>"><%= STATUS[a.status] %></span>
         </div>
-    </main>
-</body>
-</html>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <div class="cartao">
+    <div class="cartao-cab"><h2>Atalhos</h2></div>
+    <div class="cartao-corpo atalhos">
+      <a class="atalho" href="/cliente/criar"><%- icone('users') %> Cadastrar cliente</a>
+      <a class="atalho" href="/veiculo/criar"><%- icone('car') %> Cadastrar veículo</a>
+      <a class="atalho" href="/agendamento/criar"><%- icone('calendar') %> Agendar serviço</a>
+    </div>
+  </div>
+</section>
+<%- include('partials/foot') %>
