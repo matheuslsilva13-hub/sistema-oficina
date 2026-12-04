@@ -6,12 +6,21 @@
     return String(d.getDate()).padStart(2,'0') + ' ' + meses[d.getMonth()] + ' ' + d.getFullYear() + ' · ' +
            String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   };
-  const contar = function (s) { return dados.filter(function (a) { return a.status === s; }).length; };
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const amanha = new Date(hoje); amanha.setDate(amanha.getDate() + 1);
+  const periodo = function (v) {
+    const d = new Date(v);
+    if (d < hoje) return 'anterior';
+    if (d < amanha) return 'hoje';
+    return 'proximo';
+  };
+  const nomes = { hoje: 'Hoje', proximo: 'Próximos', anterior: 'Anteriores' };
+  const contar = function (p) { return dados.filter(function (a) { return periodo(a.data_agendamento) === p; }).length; };
 %>
 <div class="topo-pagina">
   <div>
     <h1>Agendamentos</h1>
-    <p>Acompanhe os serviços e atualize o andamento com um clique.</p>
+    <p>Serviços marcados para os veículos da oficina.</p>
   </div>
   <a href="/agendamento/criar" class="btn btn-primario"><span class="ico">+</span> Novo agendamento</a>
 </div>
@@ -30,10 +39,10 @@
     <span class="ico">🔍</span>
     <input type="search" data-filtrar placeholder="Buscar por cliente, placa ou serviço" aria-label="Buscar agendamentos">
   </div>
-  <div class="chips" role="group" aria-label="Filtrar por status">
+  <div class="chips" role="group" aria-label="Filtrar por período">
     <button type="button" class="chip ativo" data-filtro-status="todos">Todos <span class="n"><%= dados.length %></span></button>
-    <% Object.keys(STATUS).forEach(function (s) { %>
-      <button type="button" class="chip" data-filtro-status="<%= s %>"><%= STATUS[s] %> <span class="n"><%= contar(s) %></span></button>
+    <% Object.keys(nomes).forEach(function (p) { %>
+      <button type="button" class="chip" data-filtro-status="<%= p %>"><%= nomes[p] %> <span class="n"><%= contar(p) %></span></button>
     <% }) %>
   </div>
   <div class="alternar-vista" role="group" aria-label="Modo de exibição">
@@ -44,25 +53,19 @@
 
 <div class="grade-itens" data-vista="cards">
   <% dados.forEach(function (a) { %>
-    <article class="item-card" data-ag="<%= a.id_agendamentos %>" data-status="<%= a.status %>" data-busca="<%= a.cliente %> <%= a.placa %> <%= a.modelo %> <%= a.servico %>">
+    <article class="item-card" data-status="<%= periodo(a.data_agendamento) %>" data-busca="<%= a.cliente %> <%= a.placa %> <%= a.modelo %> <%= a.servico %>">
       <div class="item-topo">
         <div>
           <h3><%= a.servico %></h3>
           <span class="sub"><span class="ico">🕒</span> <%= fmt(a.data_agendamento) %></span>
         </div>
-        <span class="status st-<%= a.status %>" style="margin-left:auto"><%= STATUS[a.status] %></span>
       </div>
       <div class="item-dados">
         <div><span class="ico">🚗</span> <%= a.marca %> <%= a.modelo %> <span class="placa" style="margin-left:4px"><%= a.placa %></span></div>
         <div><span class="ico">👥</span> <%= a.cliente %></div>
-        <% if (a.observacoes) { %><div class="sub"><%= a.observacoes %></div><% } %>
       </div>
       <div class="item-rodape">
-        <select class="seletor-status" data-status-id="<%= a.id_agendamentos %>" data-atual="<%= a.status %>" aria-label="Alterar status">
-          <% Object.keys(STATUS).forEach(function (s) { %>
-            <option value="<%= s %>" <%= a.status === s ? 'selected' : '' %>><%= STATUS[s] %></option>
-          <% }) %>
-        </select>
+        <span class="sub"><%= nomes[periodo(a.data_agendamento)] === 'Próximos' ? 'Próximo' : nomes[periodo(a.data_agendamento)] === 'Anteriores' ? 'Anterior' : 'Hoje' %></span>
         <form action="/agendamento/apagar/<%= a.id_agendamentos %>" method="POST" data-confirmar="Excluir o agendamento &quot;<%= a.servico %>&quot; de <%= a.cliente %>?">
           <button class="btn-icone perigo" aria-label="Excluir agendamento"><span class="ico">🗑️</span></button>
         </form>
@@ -79,24 +82,16 @@
         <th class="ordenavel">Serviço</th>
         <th>Veículo</th>
         <th class="ordenavel">Cliente</th>
-        <th>Status</th>
         <th></th>
       </tr>
     </thead>
     <tbody>
       <% dados.forEach(function (a) { %>
-        <tr data-ag="<%= a.id_agendamentos %>" data-status="<%= a.status %>" data-busca="<%= a.cliente %> <%= a.placa %> <%= a.modelo %> <%= a.servico %>">
+        <tr data-status="<%= periodo(a.data_agendamento) %>" data-busca="<%= a.cliente %> <%= a.placa %> <%= a.modelo %> <%= a.servico %>">
           <td data-valor="<%= new Date(a.data_agendamento).toISOString() %>"><%= fmt(a.data_agendamento) %></td>
           <td><strong><%= a.servico %></strong></td>
           <td><%= a.modelo %> <span class="placa" style="margin-left:4px"><%= a.placa %></span></td>
           <td><%= a.cliente %></td>
-          <td>
-            <select class="seletor-status" data-status-id="<%= a.id_agendamentos %>" data-atual="<%= a.status %>" aria-label="Alterar status">
-              <% Object.keys(STATUS).forEach(function (s) { %>
-                <option value="<%= s %>" <%= a.status === s ? 'selected' : '' %>><%= STATUS[s] %></option>
-              <% }) %>
-            </select>
-          </td>
           <td>
             <div class="acoes-linha">
               <form action="/agendamento/apagar/<%= a.id_agendamentos %>" method="POST" data-confirmar="Excluir o agendamento &quot;<%= a.servico %>&quot; de <%= a.cliente %>?">
@@ -113,7 +108,7 @@
 <div class="cartao vazio some" id="sem-resultado">
   <span class="ico">🔍</span>
   <h3>Nenhum agendamento encontrado</h3>
-  <p>Mude o filtro de status ou tente outra busca.</p>
+  <p>Mude o filtro ou tente outra busca.</p>
 </div>
 <% } %>
 <%- include('../partials/foot') %>

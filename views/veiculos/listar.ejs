@@ -33,7 +33,7 @@
       <div class="item-topo">
         <div>
           <h3><%= v.marca %> <%= v.modelo %></h3>
-          <span class="sub"><%= v.ano || 'Ano não informado' %><%= v.cor ? ' · ' + v.cor : '' %></span>
+          <span class="sub"><%= v.ano || 'Ano não informado' %></span>
         </div>
         <span class="placa" style="margin-left:auto"><%= v.placa %></span>
       </div>
@@ -61,7 +61,6 @@
         <th class="ordenavel">Placa</th>
         <th class="ordenavel">Veículo</th>
         <th class="ordenavel">Ano</th>
-        <th>Cor</th>
         <th class="ordenavel">Proprietário</th>
         <th></th>
       </tr>
@@ -72,7 +71,6 @@
           <td><span class="placa"><%= v.placa %></span></td>
           <td><strong><%= v.marca %> <%= v.modelo %></strong></td>
           <td><%= v.ano || '—' %></td>
-          <td><%= v.cor || '—' %></td>
           <td><%= v.cliente %></td>
           <td>
             <div class="acoes-linha">

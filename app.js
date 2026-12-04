@@ -24,14 +24,6 @@ APP.use(session({
   cookie: { maxAge: 30 * 60 * 1000 }
 }));
 
-const STATUS = {
-  agendado: 'Agendado',
-  em_andamento: 'Em andamento',
-  concluido: 'Concluído',
-  cancelado: 'Cancelado'
-};
-APP.locals.STATUS = STATUS;
-
 // Criptografia do CPF
 const ALGORITHM = 'aes-256-cbc';
 const CHAVE = crypto.scryptSync('chave_secreta_oficina_2026', 'salt', 32);
@@ -128,18 +120,16 @@ APP.get('/', verificarLogin, async (req, res) => {
     SELECT
       (SELECT COUNT(*) FROM cliente) AS clientes,
       (SELECT COUNT(*) FROM veiculos) AS veiculos,
-      (SELECT COUNT(*) FROM agendamentos WHERE status = 'em_andamento') AS andamento,
-      (SELECT COUNT(*) FROM agendamentos WHERE status = 'concluido') AS concluidos,
-      (SELECT COUNT(*) FROM agendamentos WHERE DATE(data_agendamento) = CURDATE()
-         AND status IN ('agendado','em_andamento')) AS hoje
+      (SELECT COUNT(*) FROM agendamentos) AS agendamentos,
+      (SELECT COUNT(*) FROM agendamentos WHERE DATE(data_agendamento) = CURDATE()) AS hoje
   `);
 
   const [proximos] = await conn.query(`
-    SELECT a.data_agendamento, a.servico, a.status, v.placa, v.modelo, c.nome AS cliente
+    SELECT a.data_agendamento, a.servico, v.placa, v.modelo, c.nome AS cliente
     FROM agendamentos a
     JOIN veiculos v ON v.id_veiculo = a.id_veiculo
     JOIN cliente c ON c.id_cliente = v.id_cliente
-    WHERE a.status IN ('agendado','em_andamento')
+    WHERE a.data_agendamento >= CURDATE()
     ORDER BY a.data_agendamento ASC
     LIMIT 6
   `);
@@ -226,9 +216,9 @@ APP.get('/veiculo/criar', verificarLogin, async (req, res) => {
 });
 
 APP.post('/veiculo/criar', verificarLogin, async (req, res) => {
-  const { id_cliente, placa, marca, modelo, ano, cor } = req.body;
-  const cmd = 'INSERT INTO veiculos (id_cliente, placa, marca, modelo, ano, cor) VALUES (?, ?, ?, ?, ?, ?)';
-  await conn.query(cmd, [id_cliente, placa, marca, modelo, ano || null, cor || null]);
+  const { id_cliente, placa, marca, modelo, ano } = req.body;
+  const cmd = 'INSERT INTO veiculos (id_cliente, placa, marca, modelo, ano) VALUES (?, ?, ?, ?, ?)';
+  await conn.query(cmd, [id_cliente, placa, marca, modelo, ano || null]);
   res.redirect('/veiculo/lista?ok=criado');
 });
 
@@ -246,9 +236,9 @@ APP.get('/veiculo/editar/:id', verificarLogin, async (req, res) => {
 });
 
 APP.post('/veiculo/editar', verificarLogin, async (req, res) => {
-  const { id, id_cliente, placa, marca, modelo, ano, cor } = req.body;
-  const cmd = 'UPDATE veiculos SET id_cliente = ?, placa = ?, marca = ?, modelo = ?, ano = ?, cor = ? WHERE id_veiculo = ?';
-  await conn.query(cmd, [id_cliente, placa, marca, modelo, ano || null, cor || null, id]);
+  const { id, id_cliente, placa, marca, modelo, ano } = req.body;
+  const cmd = 'UPDATE veiculos SET id_cliente = ?, placa = ?, marca = ?, modelo = ?, ano = ? WHERE id_veiculo = ?';
+  await conn.query(cmd, [id_cliente, placa, marca, modelo, ano || null, id]);
   res.redirect('/veiculo/lista?ok=editado');
 });
 
@@ -282,19 +272,10 @@ APP.get('/agendamento/criar', verificarLogin, async (req, res) => {
 });
 
 APP.post('/agendamento/criar', verificarLogin, async (req, res) => {
-  const { id_veiculo, data_hora, servico, observacoes } = req.body;
-  const cmd = 'INSERT INTO agendamentos (id_veiculo, data_agendamento, servico, observacoes) VALUES (?, ?, ?, ?)';
-  await conn.query(cmd, [id_veiculo, data_hora, servico, observacoes || null]);
+  const { id_veiculo, data_hora, servico } = req.body;
+  const cmd = 'INSERT INTO agendamentos (id_veiculo, data_agendamento, servico) VALUES (?, ?, ?)';
+  await conn.query(cmd, [id_veiculo, data_hora, servico]);
   res.redirect('/agendamento/lista?ok=criado');
-});
-
-APP.post('/agendamento/status/:id', verificarLogin, async (req, res) => {
-  const status = req.body.status;
-  if (!STATUS[status]) {
-    return res.status(400).json({ erro: 'Status inválido' });
-  }
-  await conn.query('UPDATE agendamentos SET status = ? WHERE id_agendamentos = ?', [status, req.params.id]);
-  res.json({ ok: true, status, rotulo: STATUS[status] });
 });
 
 APP.post('/agendamento/apagar/:id', verificarLogin, async (req, res) => {

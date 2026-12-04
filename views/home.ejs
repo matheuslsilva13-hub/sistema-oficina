@@ -23,11 +23,11 @@
   </a>
   <a href="/agendamento/lista" class="stat">
     <div class="stat-icone i-amber"><span class="ico">🔧</span></div>
-    <div><div class="stat-num"><%= tot.andamento %></div><div class="stat-rot">Em andamento</div></div>
+    <div><div class="stat-num"><%= tot.agendamentos %></div><div class="stat-rot">Agendamentos</div></div>
   </a>
   <a href="/agendamento/lista" class="stat">
     <div class="stat-icone i-ok"><span class="ico">✓</span></div>
-    <div><div class="stat-num"><%= tot.concluidos %></div><div class="stat-rot">Concluídos</div></div>
+    <div><div class="stat-num"><%= tot.hoje %></div><div class="stat-rot">Serviços hoje</div></div>
   </a>
 </section>
 
@@ -41,7 +41,7 @@
       <div class="vazio">
         <span class="ico">📅</span>
         <h3>Agenda livre</h3>
-        <p>Nenhum serviço agendado ou em andamento.</p>
+        <p>Nenhum serviço agendado.</p>
         <a href="/agendamento/criar" class="btn btn-primario">Agendar serviço</a>
       </div>
     <% } else { %>
@@ -52,7 +52,6 @@
             <strong><%= a.servico %></strong>
             <small><%= a.modelo %> · <%= a.placa %> · <%= a.cliente %> · <%= String(d.getHours()).padStart(2,'0') %>:<%= String(d.getMinutes()).padStart(2,'0') %></small>
           </div>
-          <span class="status st-<%= a.status %>"><%= STATUS[a.status] %></span>
         </div>
       <% }) %>
     <% } %>

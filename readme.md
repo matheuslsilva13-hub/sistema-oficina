@@ -30,14 +30,14 @@ O sistema foi concebido para organizar o atendimento diário da oficina em área
 | **Painel** | `/` | Cards com totais, próximos serviços e atalhos. |
 | **Clientes** | `/cliente/lista`, `/criar`, `/editar/:id` | CRUD com CPF criptografado, busca instantânea, vista em cards ou tabela. |
 | **Veículos** | `/veiculo/lista`, `/criar`, `/editar/:id` | CRUD ligado ao cliente, com placa e busca. |
-| **Agendamentos** | `/agendamento/lista`, `/criar` | Serviços por veículo; status alterado na hora (Agendado, Em andamento, Concluído, Cancelado). |
+| **Agendamentos** | `/agendamento/lista`, `/criar` | Serviços por veículo; filtros por período (hoje, próximos, anteriores). |
 
-Interações: busca instantânea, ordenação por coluna, filtros por status, confirmação de exclusão em modal, avisos (toast) e máscaras de CPF, telefone e placa.
+Interações: busca instantânea, ordenação por coluna, filtros por período, confirmação de exclusão em modal, avisos (toast) e máscaras de CPF, telefone e placa.
 
 ## Instalação e Execução Local
 
 1. Instale as dependências: `npm install`
-2. Banco novo: importe `database/schema.sql`. Banco já existente: rode `database/migracao.sql`.
+2. Importe `database/schema.sql` (ou use o banco `oficina_db` já existente, sem alterações).
 3. (Opcional) Configure por variáveis de ambiente: `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `SESSION_SECRET`.
 4. Inicie: `npm start` (ou `npm run dev`) e abra http://localhost:3000
 

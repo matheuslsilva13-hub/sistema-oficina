@@ -129,46 +129,6 @@
     });
   });
 
-  // Alteração de status do agendamento
-  document.querySelectorAll('select[data-status-id]').forEach((sel) => {
-    sel.addEventListener('change', async () => {
-      const anterior = sel.dataset.atual;
-      try {
-        const r = await fetch('/agendamento/status/' + sel.dataset.statusId, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: sel.value })
-        });
-        if (!r.ok) throw new Error();
-        const d = await r.json();
-        sel.dataset.atual = d.status;
-        document.querySelectorAll('[data-ag="' + sel.dataset.statusId + '"]').forEach((el) => {
-          el.dataset.status = d.status;
-          el.querySelectorAll('select[data-status-id]').forEach((o) => { o.value = d.status; });
-          const tag = el.querySelector('.status');
-          if (tag) { tag.className = 'status st-' + d.status; tag.textContent = d.rotulo; }
-        });
-        atualizarContagens();
-        aplicarFiltros();
-        toast('Status alterado para "' + d.rotulo + '".');
-      } catch (e) {
-        sel.value = anterior;
-        toast('Não foi possível alterar o status.', 'erro');
-      }
-    });
-  });
-
-  function atualizarContagens() {
-    chips.forEach((c) => {
-      const s = c.dataset.filtroStatus;
-      const vista = document.querySelector('[data-vista]');
-      const base = Array.from(document.querySelectorAll('[data-vista="' + (vista ? vista.dataset.vista : '') + '"] [data-status]'));
-      const n = s === 'todos' ? base.length : base.filter((el) => el.dataset.status === s).length;
-      const span = c.querySelector('.n');
-      if (span) span.textContent = n;
-    });
-  }
-
   // Máscaras de CPF, telefone e placa
   function mascara(input, fn) {
     input.addEventListener('input', () => { input.value = fn(input.value); });
