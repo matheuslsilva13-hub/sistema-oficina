@@ -2,6 +2,8 @@
 
 Aplicação web em **Node.js**, **Express** e **EJS** voltada ao gerenciamento operacional de uma oficina mecânica, centralizando o acesso ao sistema, o cadastro de clientes e veículos e o controle de agendamentos de serviços.
 
+> **Aviso:** Este é um projeto acadêmico em construção. Algumas telas e rotas ainda estão sendo implementadas ao longo do desenvolvimento.
+
 ## Sumário
 
 - [Sobre o Projeto](#sobre-o-projeto)
@@ -11,7 +13,6 @@ Aplicação web em **Node.js**, **Express** e **EJS** voltada ao gerenciamento o
 - [Instalação e Execução Local](#instalação-e-execução-local)
 - [Boas Práticas e Manutenção](#boas-práticas-e-manutenção)
 
-- > **Aviso:** Este é um projeto acadêmico em construção. Algumas telas e rotas ainda estão sendo implementadas ao longo do desenvolvimento.
 
 ## Sobre o Projeto
 
