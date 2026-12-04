@@ -11,6 +11,8 @@ Aplicação web em **Node.js**, **Express** e **EJS** voltada ao gerenciamento o
 - [Instalação e Execução Local](#instalação-e-execução-local)
 - [Boas Práticas e Manutenção](#boas-práticas-e-manutenção)
 
+- > **Aviso:** Este é um projeto acadêmico em construção. Algumas telas e rotas ainda estão sendo implementadas ao longo do desenvolvimento.
+
 ## Sobre o Projeto
 
 O sistema foi concebido para organizar o atendimento diário da oficina em áreas bem definidas, separando a camada de rotas e servidor (`app.js`), os templates dinâmicos (`views/`) e os arquivos estáticos (`public/`).
