@@ -1,29 +1,29 @@
-<%- include('../partials/head', { titulo: 'Veículos' }) %>
+<%- include('../partials/head', { pagina: 'veiculos', usuario: usuario, titulo: 'Veículos' }) %>
 <div class="topo-pagina">
   <div>
     <h1>Veículos</h1>
     <p><span id="contador"><%= dados.length %></span> <%= dados.length === 1 ? 'veículo cadastrado' : 'veículos cadastrados' %></p>
   </div>
-  <a href="/veiculo/criar" class="btn btn-primario"><%- icone('plus') %> Novo veículo</a>
+  <a href="/veiculo/criar" class="btn btn-primario"><span class="ico">+</span> Novo veículo</a>
 </div>
 
 <div class="ferramentas">
   <div class="busca">
-    <%- icone('search') %>
+    <span class="ico">🔍</span>
     <input type="search" data-filtrar placeholder="Buscar por placa, modelo ou proprietário" value="<%= busca %>" aria-label="Buscar veículos">
   </div>
   <div class="alternar-vista" role="group" aria-label="Modo de exibição">
-    <button type="button" data-ir="cards" aria-label="Ver em cards"><%- icone('grid') %></button>
-    <button type="button" data-ir="tabela" aria-label="Ver em tabela"><%- icone('list') %></button>
+    <button type="button" data-ir="cards" aria-label="Ver em cards"><span class="ico">▦</span></button>
+    <button type="button" data-ir="tabela" aria-label="Ver em tabela"><span class="ico">☰</span></button>
   </div>
 </div>
 
 <% if (dados.length === 0) { %>
   <div class="cartao vazio">
-    <%- icone('car') %>
+    <span class="ico">🚗</span>
     <h3>Nenhum veículo cadastrado</h3>
     <p>Cadastre um veículo vinculado a um cliente para poder agendar serviços.</p>
-    <a href="/veiculo/criar" class="btn btn-primario"><%- icone('plus') %> Cadastrar veículo</a>
+    <a href="/veiculo/criar" class="btn btn-primario"><span class="ico">+</span> Cadastrar veículo</a>
   </div>
 <% } else { %>
 
@@ -38,15 +38,15 @@
         <span class="placa" style="margin-left:auto"><%= v.placa %></span>
       </div>
       <div class="item-dados">
-        <div><%- icone('users') %> <%= v.cliente %></div>
-        <div><%- icone('wrench') %> <%= v.qtd_servicos %> <%= v.qtd_servicos === 1 ? 'serviço agendado' : 'serviços agendados' %></div>
+        <div><span class="ico">👥</span> <%= v.cliente %></div>
+        <div><span class="ico">🔧</span> <%= v.qtd_servicos %> <%= v.qtd_servicos === 1 ? 'serviço agendado' : 'serviços agendados' %></div>
       </div>
       <div class="item-rodape">
-        <a href="/agendamento/criar?veiculo=<%= v.id_veiculo %>" class="btn btn-neutro"><%- icone('calendar') %> Agendar</a>
+        <a href="/agendamento/criar?veiculo=<%= v.id_veiculo %>" class="btn btn-neutro"><span class="ico">📅</span> Agendar</a>
         <div class="acoes-linha">
-          <a href="/veiculo/editar/<%= v.id_veiculo %>" class="btn-icone" aria-label="Editar <%= v.modelo %>"><%- icone('edit') %></a>
+          <a href="/veiculo/editar/<%= v.id_veiculo %>" class="btn-icone" aria-label="Editar <%= v.modelo %>"><span class="ico">✏️</span></a>
           <form action="/veiculo/apagar/<%= v.id_veiculo %>" method="POST" data-confirmar="Excluir o veículo <%= v.modelo %> (<%= v.placa %>)? Os agendamentos dele também serão apagados.">
-            <button class="btn-icone perigo" aria-label="Excluir <%= v.modelo %>"><%- icone('trash') %></button>
+            <button class="btn-icone perigo" aria-label="Excluir <%= v.modelo %>"><span class="ico">🗑️</span></button>
           </form>
         </div>
       </div>
@@ -76,10 +76,10 @@
           <td><%= v.cliente %></td>
           <td>
             <div class="acoes-linha">
-              <a href="/agendamento/criar?veiculo=<%= v.id_veiculo %>" class="btn-icone" aria-label="Agendar serviço"><%- icone('calendar') %></a>
-              <a href="/veiculo/editar/<%= v.id_veiculo %>" class="btn-icone" aria-label="Editar <%= v.modelo %>"><%- icone('edit') %></a>
+              <a href="/agendamento/criar?veiculo=<%= v.id_veiculo %>" class="btn-icone" aria-label="Agendar serviço"><span class="ico">📅</span></a>
+              <a href="/veiculo/editar/<%= v.id_veiculo %>" class="btn-icone" aria-label="Editar <%= v.modelo %>"><span class="ico">✏️</span></a>
               <form action="/veiculo/apagar/<%= v.id_veiculo %>" method="POST" data-confirmar="Excluir o veículo <%= v.modelo %> (<%= v.placa %>)? Os agendamentos dele também serão apagados.">
-                <button class="btn-icone perigo" aria-label="Excluir <%= v.modelo %>"><%- icone('trash') %></button>
+                <button class="btn-icone perigo" aria-label="Excluir <%= v.modelo %>"><span class="ico">🗑️</span></button>
               </form>
             </div>
           </td>
@@ -90,7 +90,7 @@
 </div>
 
 <div class="cartao vazio some" id="sem-resultado">
-  <%- icone('search') %>
+  <span class="ico">🔍</span>
   <h3>Nada encontrado</h3>
   <p>Tente buscar por outra placa, modelo ou proprietário.</p>
 </div>

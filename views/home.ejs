@@ -1,4 +1,4 @@
-<%- include('partials/head', { titulo: 'Painel' }) %>
+<%- include('partials/head', { pagina: 'home', usuario: usuario, titulo: 'Painel' }) %>
 <%
   const hora = new Date().getHours();
   const saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
@@ -9,24 +9,24 @@
     <h1><%= saudacao %>, <%= usuario.nome.split(' ')[0] %></h1>
     <p><%= tot.hoje > 0 ? 'Você tem ' + tot.hoje + (tot.hoje === 1 ? ' serviço' : ' serviços') + ' para hoje.' : 'Nenhum serviço marcado para hoje.' %></p>
   </div>
-  <a href="/agendamento/criar" class="btn btn-primario"><%- icone('plus') %> Novo agendamento</a>
+  <a href="/agendamento/criar" class="btn btn-primario"><span class="ico">+</span> Novo agendamento</a>
 </div>
 
 <section class="grade-stats">
   <a href="/cliente/lista" class="stat">
-    <div class="stat-icone i-brand"><%- icone('users') %></div>
+    <div class="stat-icone i-brand"><span class="ico">👥</span></div>
     <div><div class="stat-num"><%= tot.clientes %></div><div class="stat-rot">Clientes</div></div>
   </a>
   <a href="/veiculo/lista" class="stat">
-    <div class="stat-icone i-info"><%- icone('car') %></div>
+    <div class="stat-icone i-info"><span class="ico">🚗</span></div>
     <div><div class="stat-num"><%= tot.veiculos %></div><div class="stat-rot">Veículos</div></div>
   </a>
   <a href="/agendamento/lista" class="stat">
-    <div class="stat-icone i-amber"><%- icone('wrench') %></div>
+    <div class="stat-icone i-amber"><span class="ico">🔧</span></div>
     <div><div class="stat-num"><%= tot.andamento %></div><div class="stat-rot">Em andamento</div></div>
   </a>
   <a href="/agendamento/lista" class="stat">
-    <div class="stat-icone i-ok"><%- icone('check') %></div>
+    <div class="stat-icone i-ok"><span class="ico">✓</span></div>
     <div><div class="stat-num"><%= tot.concluidos %></div><div class="stat-rot">Concluídos</div></div>
   </a>
 </section>
@@ -39,13 +39,13 @@
     </div>
     <% if (proximos.length === 0) { %>
       <div class="vazio">
-        <%- icone('calendar') %>
+        <span class="ico">📅</span>
         <h3>Agenda livre</h3>
         <p>Nenhum serviço agendado ou em andamento.</p>
         <a href="/agendamento/criar" class="btn btn-primario">Agendar serviço</a>
       </div>
     <% } else { %>
-      <% proximos.forEach(function (a) { const d = new Date(a.data_hora); %>
+      <% proximos.forEach(function (a) { const d = new Date(a.data_agendamento); %>
         <div class="linha-agenda">
           <div class="data-bloco"><b><%= String(d.getDate()).padStart(2, '0') %></b><span><%= meses[d.getMonth()] %></span></div>
           <div class="linha-info">
@@ -61,9 +61,9 @@
   <div class="cartao">
     <div class="cartao-cab"><h2>Atalhos</h2></div>
     <div class="cartao-corpo atalhos">
-      <a class="atalho" href="/cliente/criar"><%- icone('users') %> Cadastrar cliente</a>
-      <a class="atalho" href="/veiculo/criar"><%- icone('car') %> Cadastrar veículo</a>
-      <a class="atalho" href="/agendamento/criar"><%- icone('calendar') %> Agendar serviço</a>
+      <a class="atalho" href="/cliente/criar"><span class="ico">👥</span> Cadastrar cliente</a>
+      <a class="atalho" href="/veiculo/criar"><span class="ico">🚗</span> Cadastrar veículo</a>
+      <a class="atalho" href="/agendamento/criar"><span class="ico">📅</span> Agendar serviço</a>
     </div>
   </div>
 </section>

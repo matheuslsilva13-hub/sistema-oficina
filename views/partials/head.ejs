@@ -13,22 +13,22 @@
 <div class="app">
   <aside class="side" id="side">
     <div class="marca">
-      <div class="marca-icone"><%- icone('wrench') %></div>
+      <div class="marca-icone"><span class="ico">🔧</span></div>
       <div><strong>AutoGest</strong><small>Gestão de oficina</small></div>
     </div>
     <nav class="menu">
-      <a href="/" class="<%= pagina === 'home' ? 'ativo' : '' %>"><%- icone('home') %> Painel</a>
-      <a href="/cliente/lista" class="<%= pagina === 'clientes' ? 'ativo' : '' %>"><%- icone('users') %> Clientes</a>
-      <a href="/veiculo/lista" class="<%= pagina === 'veiculos' ? 'ativo' : '' %>"><%- icone('car') %> Veículos</a>
-      <a href="/agendamento/lista" class="<%= pagina === 'agendamentos' ? 'ativo' : '' %>"><%- icone('calendar') %> Agendamentos</a>
+      <a href="/" class="<%= pagina === 'home' ? 'ativo' : '' %>"><span class="ico">🏠</span> Painel</a>
+      <a href="/cliente/lista" class="<%= pagina === 'clientes' ? 'ativo' : '' %>"><span class="ico">👥</span> Clientes</a>
+      <a href="/veiculo/lista" class="<%= pagina === 'veiculos' ? 'ativo' : '' %>"><span class="ico">🚗</span> Veículos</a>
+      <a href="/agendamento/lista" class="<%= pagina === 'agendamentos' ? 'ativo' : '' %>"><span class="ico">📅</span> Agendamentos</a>
     </nav>
     <div class="side-rodape">
       <div class="perfil">
         <div class="avatar"><%= usuario.nome.trim().charAt(0).toUpperCase() %></div>
         <span><%= usuario.nome %></span>
       </div>
-      <a href="/logout" class="btn-sair"><%- icone('logout') %> Sair</a>
+      <a href="/logout" class="btn-sair"><span class="ico">↩</span> Sair</a>
     </div>
   </aside>
   <main class="conteudo">
-    <button class="btn btn-neutro menu-toggle" id="menu-toggle" aria-label="Abrir menu"><%- icone('menu') %> Menu</button>
+    <button class="btn btn-neutro menu-toggle" id="menu-toggle" aria-label="Abrir menu"><span class="ico">☰</span> Menu</button>

@@ -1,29 +1,29 @@
-<%- include('../partials/head', { titulo: 'Clientes' }) %>
+<%- include('../partials/head', { pagina: 'clientes', usuario: usuario, titulo: 'Clientes' }) %>
 <div class="topo-pagina">
   <div>
     <h1>Clientes</h1>
     <p><span id="contador"><%= dados.length %></span> <%= dados.length === 1 ? 'cliente cadastrado' : 'clientes cadastrados' %></p>
   </div>
-  <a href="/cliente/criar" class="btn btn-primario"><%- icone('plus') %> Novo cliente</a>
+  <a href="/cliente/criar" class="btn btn-primario"><span class="ico">+</span> Novo cliente</a>
 </div>
 
 <div class="ferramentas">
   <div class="busca">
-    <%- icone('search') %>
+    <span class="ico">🔍</span>
     <input type="search" data-filtrar placeholder="Buscar por nome, e-mail ou telefone" value="<%= busca %>" aria-label="Buscar clientes">
   </div>
   <div class="alternar-vista" role="group" aria-label="Modo de exibição">
-    <button type="button" data-ir="cards" aria-label="Ver em cards"><%- icone('grid') %></button>
-    <button type="button" data-ir="tabela" aria-label="Ver em tabela"><%- icone('list') %></button>
+    <button type="button" data-ir="cards" aria-label="Ver em cards"><span class="ico">▦</span></button>
+    <button type="button" data-ir="tabela" aria-label="Ver em tabela"><span class="ico">☰</span></button>
   </div>
 </div>
 
 <% if (dados.length === 0) { %>
   <div class="cartao vazio">
-    <%- icone('users') %>
+    <span class="ico">👥</span>
     <h3>Nenhum cliente por aqui</h3>
     <p>Cadastre o primeiro cliente para começar a registrar veículos e serviços.</p>
-    <a href="/cliente/criar" class="btn btn-primario"><%- icone('plus') %> Cadastrar cliente</a>
+    <a href="/cliente/criar" class="btn btn-primario"><span class="ico">+</span> Cadastrar cliente</a>
   </div>
 <% } else { %>
 
@@ -38,16 +38,16 @@
         </div>
       </div>
       <div class="item-dados">
-        <div><%- icone('id') %> <%= c.cpf %></div>
-        <div><%- icone('phone') %> <%= c.telefone %></div>
-        <div><%- icone('mail') %> <%= c.email %></div>
+        <div><span class="ico">🪪</span> <%= c.cpf %></div>
+        <div><span class="ico">📞</span> <%= c.telefone %></div>
+        <div><span class="ico">✉️</span> <%= c.email %></div>
       </div>
       <div class="item-rodape">
-        <a href="/veiculo/criar?cliente=<%= c.id_cliente %>" class="btn btn-neutro"><%- icone('car') %> Add veículo</a>
+        <a href="/veiculo/criar?cliente=<%= c.id_cliente %>" class="btn btn-neutro"><span class="ico">🚗</span> Add veículo</a>
         <div class="acoes-linha">
-          <a href="/cliente/editar/<%= c.id_cliente %>" class="btn-icone" aria-label="Editar <%= c.nome %>"><%- icone('edit') %></a>
+          <a href="/cliente/editar/<%= c.id_cliente %>" class="btn-icone" aria-label="Editar <%= c.nome %>"><span class="ico">✏️</span></a>
           <form action="/cliente/apagar/<%= c.id_cliente %>" method="POST" data-confirmar="Excluir <%= c.nome %>? Os veículos e agendamentos dele também serão apagados.">
-            <button class="btn-icone perigo" aria-label="Excluir <%= c.nome %>"><%- icone('trash') %></button>
+            <button class="btn-icone perigo" aria-label="Excluir <%= c.nome %>"><span class="ico">🗑️</span></button>
           </form>
         </div>
       </div>
@@ -77,9 +77,9 @@
           <td data-valor="<%= String(c.qtd_veiculos).padStart(4, '0') %>"><%= c.qtd_veiculos %></td>
           <td>
             <div class="acoes-linha">
-              <a href="/cliente/editar/<%= c.id_cliente %>" class="btn-icone" aria-label="Editar <%= c.nome %>"><%- icone('edit') %></a>
+              <a href="/cliente/editar/<%= c.id_cliente %>" class="btn-icone" aria-label="Editar <%= c.nome %>"><span class="ico">✏️</span></a>
               <form action="/cliente/apagar/<%= c.id_cliente %>" method="POST" data-confirmar="Excluir <%= c.nome %>? Os veículos e agendamentos dele também serão apagados.">
-                <button class="btn-icone perigo" aria-label="Excluir <%= c.nome %>"><%- icone('trash') %></button>
+                <button class="btn-icone perigo" aria-label="Excluir <%= c.nome %>"><span class="ico">🗑️</span></button>
               </form>
             </div>
           </td>
@@ -90,7 +90,7 @@
 </div>
 
 <div class="cartao vazio some" id="sem-resultado">
-  <%- icone('search') %>
+  <span class="ico">🔍</span>
   <h3>Nada encontrado</h3>
   <p>Tente buscar por outro nome, e-mail ou telefone.</p>
 </div>

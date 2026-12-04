@@ -1,11 +1,11 @@
-<%- include('../partials/head', { titulo: 'Novo agendamento' }) %>
+<%- include('../partials/head', { pagina: 'agendamentos', usuario: usuario, titulo: 'Novo agendamento' }) %>
 <div class="topo-pagina">
   <div><h1>Novo agendamento</h1><p>Escolha o veículo, o serviço e o horário.</p></div>
 </div>
 
 <% if (veiculos.length === 0) { %>
   <div class="cartao vazio form-limite">
-    <%- icone('car') %>
+    <span class="ico">🚗</span>
     <h3>Cadastre um veículo primeiro</h3>
     <p>O agendamento precisa estar ligado a um veículo.</p>
     <a href="/veiculo/criar" class="btn btn-primario">Cadastrar veículo</a>
@@ -43,7 +43,7 @@
       </div>
       <div class="form-acoes">
         <a href="/agendamento/lista" class="btn btn-neutro">Cancelar</a>
-        <button type="submit" class="btn btn-primario"><%- icone('check') %> Salvar agendamento</button>
+        <button type="submit" class="btn btn-primario"><span class="ico">✓</span> Salvar agendamento</button>
       </div>
     </form>
   </div>
