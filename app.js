@@ -137,6 +137,7 @@ APP.get('/', verificarLogin, async (req, res) => {
   res.render('home.ejs', { usuario: req.session.usuario, tot, proximos });
 });
 
+
 // Rotas de clientes
 APP.get('/cliente/lista', verificarLogin, async (req, res) => {
   const busca = req.query.busca || '';
